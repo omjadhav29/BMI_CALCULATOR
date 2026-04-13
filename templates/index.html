@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CDSS - BMI Predictor</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>⚕️ CDSS BMI Predictor</h1>
+        <p>Clinical Decision Support System using Linear Regression</p>
+      </div>
+
+      <div class="card">
+        <h2>Enter Patient Details</h2>
+        <form method="POST" action="/">
+          <div class="form-group">
+            <label for="age">Age (years)</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="e.g. 35"
+              min="1"
+              max="120"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="height">Height (in meters)</label>
+            <input
+              type="number"
+              id="height"
+              name="height"
+              placeholder="e.g. 1.70"
+              step="0.01"
+              min="0.5"
+              max="3.0"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="weight">Weight (in kg)</label>
+            <input
+              type="number"
+              id="weight"
+              name="weight"
+              placeholder="e.g. 80"
+              min="1"
+              max="300"
+              required
+            />
+          </div>
+          <button type="submit" class="btn">Predict BMI</button>
+        </form>
+      </div>
+
+      {% if result %}
+      <div
+        class="result-card"
+        style="border-left: 6px solid {{ result.color }};"
+      >
+        <h2>Prediction Result</h2>
+        <div class="bmi-score" style="color: {{ result.color }};">
+          {{ result.bmi }}
+        </div>
+        <p class="bmi-label">Predicted BMI</p>
+        <div
+          class="category-badge"
+          style="background-color: {{ result.color }};"
+        >
+          {{ result.category }}
+        </div>
+        <div class="details">
+          <div class="detail-item">
+            <span class="detail-label">Age</span>
+            <span class="detail-value">{{ result.age }} yrs</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Height</span>
+            <span class="detail-value">{{ result.height }} m</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Weight</span>
+            <span class="detail-value">{{ result.weight }} kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bmi-table">
+        <h3>BMI Reference Chart</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>BMI Range</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="{{ 'highlight' if result.bmi < 18.5 }}">
+              <td>Below 18.5</td>
+              <td>Underweight</td>
+            </tr>
+            <tr class="{{ 'highlight' if 18.5 <= result.bmi < 25 }}">
+              <td>18.5 – 24.9</td>
+              <td>Normal Weight</td>
+            </tr>
+            <tr class="{{ 'highlight' if 25 <= result.bmi < 30 }}">
+              <td>25 – 29.9</td>
+              <td>Overweight</td>
+            </tr>
+            <tr class="{{ 'highlight' if result.bmi >= 30 }}">
+              <td>30 and above</td>
+              <td>Obese</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
